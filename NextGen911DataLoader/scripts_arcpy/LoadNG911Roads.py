@@ -84,6 +84,18 @@ def load_roads_and_aliases(target_gdb, scratch_gdb, postal_lookup, truncate=Fals
             return parities.pop()
         return None
 
+    def has_only_zero_or_null_addresses(start_value, end_value):
+        for value in (start_value, end_value):
+            if value is None or (isinstance(value, str) and value.strip() == ""):
+                continue
+            try:
+                if int(str(value).strip()) == 0:
+                    continue
+            except (TypeError, ValueError):
+                return False
+            return False
+        return True
+
     def normalize_parity(value):
         if value is None:
             return None
@@ -394,8 +406,16 @@ def load_roads_and_aliases(target_gdb, scratch_gdb, postal_lookup, truncate=Fals
                 skipped_segments += 1
                 continue
 
-            parity_l = normalize_parity(parity_l) or compute_parity_from_range(from_addr_l, to_addr_l)
-            parity_r = normalize_parity(parity_r) or compute_parity_from_range(from_addr_r, to_addr_r)
+            parity_l = (
+                normalize_parity(parity_l)
+                or compute_parity_from_range(from_addr_l, to_addr_l)
+                or ("Z" if has_only_zero_or_null_addresses(from_addr_l, to_addr_l) else None)
+            )
+            parity_r = (
+                normalize_parity(parity_r)
+                or compute_parity_from_range(from_addr_r, to_addr_r)
+                or ("Z" if has_only_zero_or_null_addresses(from_addr_r, to_addr_r) else None)
+            )
 
             if is_null_or_empty(state_l):
                 state_l = "UT"
