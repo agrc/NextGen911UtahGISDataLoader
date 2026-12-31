@@ -124,6 +124,7 @@ def load_address_points(target_gdb, scratch_gdb, postal_lookup, truncate=False):
 
         This helper handles:
         - null/empty input
+        - keeping only the portion before the first dash or slash
         - decimal ".5" values by stripping the decimal and returning a 1/2 suffix
         - removal of any nondigit characters
         - integer conversion for integer target fields
@@ -134,6 +135,8 @@ def load_address_points(target_gdb, scratch_gdb, postal_lookup, truncate=False):
         raw_text = str(raw_value).strip()
         if raw_text == "":
             return (None, None) if field_type in integer_add_number_types else ("", None)
+
+        raw_text = re.split(r"[-/]", raw_text, maxsplit=1)[0].strip()
 
         fraction_suffix = None
         decimal_half_match = re.match(r"^\s*([0-9]+)\s*\.\s*5\s*$", raw_text)
