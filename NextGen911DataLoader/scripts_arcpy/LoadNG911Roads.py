@@ -367,7 +367,11 @@ def load_roads_and_aliases(target_gdb, scratch_gdb, postal_lookup, truncate=Fals
             state_l = row[17]
             state_r = row[18]
             incmuni_l = row[19]
+            if incmuni_l is None:
+                incmuni_l = "Unincorporated"
             incmuni_r = row[20]
+            if incmuni_r is None:
+                incmuni_r = "Unincorporated"
             unincccom_l = row[21]
             unincccom_r = row[22]
             nbrhdcom_l = row[23]
