@@ -400,8 +400,12 @@ def load_roads_and_aliases(target_gdb, scratch_gdb, postal_lookup, truncate=Fals
             a2_postdir = row[46]
             fullname = row[47]
 
-            # Create a stable NGUID using GlobalID if available, otherwise fallback to unique/object id combo.
-            rcl_nguid = global_id if global_id is not None else f"{unique_id}|{objectid}"
+            # Build the NG911 RCL NGUID from the source GlobalID; leave it NULL when the GlobalID is missing.
+            rcl_nguid = (
+                f"urn:emergency:uid:gis:RCL:{global_id}:gis.utah.gov"
+                if global_id is not None
+                else None
+            )
 
             # Skip segments that have no valid left or right address range.
             has_left_range = is_valid_address_value(from_addr_l) or is_valid_address_value(to_addr_l)
