@@ -180,7 +180,9 @@ def load_address_points(target_gdb, scratch_gdb, postal_lookup, truncate=False):
             try:
                 source = row[2]
                 date_update = row[3]
-                city = row[5] if row[5] is not None else ""
+                city = row[5]
+                if city is None or city == "":
+                    city = "Unincorporated"
                 add_num_raw = str(row[6]).strip() if row[6] is not None else ""
                 add_num_suffix = row[7] if row[7] is not None else ""
                 street_name = row[8] if row[8] is not None else ""
