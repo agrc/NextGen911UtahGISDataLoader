@@ -164,7 +164,12 @@ def load_address_points(target_gdb, scratch_gdb, postal_lookup, truncate=False):
         for row in search_cursor:
             shape = row[0]
             source_oid = row[1]
-            site_nguid = str(row[4]).strip() if row[4] is not None else ""
+            ut_add_pt_id = str(row[4]).strip() if row[4] is not None else ""
+            site_nguid = (
+                f"urn:emergency:uid:gis:SSAP:{ut_add_pt_id}:gis.utah.gov"
+                if ut_add_pt_id
+                else ""
+            )
             if shape is None:
                 print(f"Skipping AddressPoint OBJECTID {source_oid}: null geometry")
                 continue
