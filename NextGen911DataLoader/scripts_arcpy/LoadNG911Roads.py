@@ -415,14 +415,14 @@ def load_roads_and_aliases(target_gdb, scratch_gdb, postal_lookup, truncate=Fals
                 continue
 
             parity_l = (
-                normalize_parity(parity_l)
-                or compute_parity_from_range(from_addr_l, to_addr_l)
-                or ("Z" if has_only_zero_or_null_addresses(from_addr_l, to_addr_l) else None)
+                "Z"
+                if has_only_zero_or_null_addresses(from_addr_l, to_addr_l)
+                else normalize_parity(parity_l) or compute_parity_from_range(from_addr_l, to_addr_l)
             )
             parity_r = (
-                normalize_parity(parity_r)
-                or compute_parity_from_range(from_addr_r, to_addr_r)
-                or ("Z" if has_only_zero_or_null_addresses(from_addr_r, to_addr_r) else None)
+                "Z"
+                if has_only_zero_or_null_addresses(from_addr_r, to_addr_r)
+                else normalize_parity(parity_r) or compute_parity_from_range(from_addr_r, to_addr_r)
             )
 
             if is_null_or_empty(state_l):
